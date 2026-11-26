@@ -1,0 +1,44 @@
+[
+  {
+    "key": "easy",
+    "name": "Easy",
+    "description": "A classic starter puzzle with 30 clues.",
+    "puzzle": "530070000600195000098000060800060003400803001700020006060000280000419005000080079",
+    "clues": 30
+  },
+  {
+    "key": "medium",
+    "name": "Medium",
+    "description": "A generated puzzle with 33 clues.",
+    "puzzle": "005890201780010000092634000000458000500120307020000405000070020270001800003002014",
+    "clues": 34
+  },
+  {
+    "key": "hard",
+    "name": "Hard",
+    "description": "A generated puzzle with 27 to 30 clues.",
+    "puzzle": "200007090370009025000540000400030001610000040000004709063420000900000800008000006",
+    "clues": 27
+  },
+  {
+    "key": "seventeen",
+    "name": "17 clues",
+    "description": "The minimum number of clues a Sudoku can have is 17. Not much to go on!",
+    "puzzle": "400000805030000000000700000020000060000080400000010000000603070500200000104000000",
+    "clues": 17
+  },
+  {
+    "key": "inkala",
+    "name": "Arto Inkala (2012)",
+    "description": "A puzzle often called the hardest in the world. It needs a lot of search.",
+    "puzzle": "800000000003600000070090200050007000000045700000100030001000068008500010090000400",
+    "clues": 21
+  },
+  {
+    "key": "anti_brute",
+    "name": "Anti brute force",
+    "description": "Built to defeat naive backtracking: the first row is empty and the answer starts with 987654321.",
+    "puzzle": "000000000000003085001020000000507000004000100090000000500000073002010000000040009",
+    "clues": 17
+  }
+]

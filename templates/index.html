@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sudoku Solver - Search Algorithms</title>
+  <meta name="description" content="Solve Sudoku with six search algorithms, watch them think step by step, and compare their speed.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧩</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="top">
+    <h1>🧩 Sudoku Solver <small>search algorithms</small></h1>
+  </header>
+
+  <main class="layout">
+    <section class="left">
+      <div id="board" class="board" role="grid" aria-label="Sudoku board"></div>
+      <p id="message" class="message" aria-live="polite">Enter a puzzle, load a sample, or generate a new one.</p>
+      <div class="row">
+        <select id="sample" aria-label="Sample puzzles"><option value="">Load a sample...</option></select>
+        <select id="level" aria-label="Difficulty"><option>easy</option><option selected>medium</option><option>hard</option><option>expert</option></select>
+        <button id="genBtn" class="ghost" type="button">Generate</button>
+        <button id="checkBtn" class="ghost" type="button">Check</button>
+        <button id="clearBtn" class="ghost" type="button">Clear</button>
+      </div>
+      <div class="field">
+        <label for="text" class="muted">Puzzle as text (81 characters, 0 or . = empty)</label>
+        <div class="row nowrap"><input id="text" type="text" spellcheck="false" autocomplete="off"><button id="loadBtn" class="ghost" type="button">Load</button><button id="copyBtn" class="ghost" type="button">Copy</button></div>
+      </div>
+    </section>
+
+    <aside class="right">
+      <div class="card">
+        <label for="algo" class="lbl">Algorithm</label>
+        <select id="algo"></select>
+        <p id="algoDesc" class="muted"></p>
+        <div class="row">
+          <button id="solveBtn" class="primary" type="button">Solve</button>
+          <button id="vizBtn" class="accent" type="button">▶ Visualize</button>
+          <button id="cmpBtn" class="ghost" type="button">Compare all</button>
+        </div>
+        <div class="speed"><label for="speed" class="muted">Speed</label><input id="speed" type="range" min="1" max="9" value="5"><span id="speedVal" class="muted"></span></div>
+        <div id="playback" class="row hidden">
+          <button id="pauseBtn" class="ghost" type="button">Pause</button>
+          <button id="skipBtn" class="ghost" type="button">Skip to end</button>
+          <span id="progress" class="muted"></span>
+        </div>
+      </div>
+
+      <div class="stats" id="stats">
+        <div class="stat"><span>Status</span><b id="sStatus">-</b></div>
+        <div class="stat"><span>Time</span><b id="sTime">-</b></div>
+        <div class="stat"><span>Nodes</span><b id="sNodes">-</b></div>
+        <div class="stat"><span>Backtracks</span><b id="sBack">-</b></div>
+      </div>
+      <p class="muted small">Node = a value placed in a cell while searching. Backtrack = a placement that had to be undone.</p>
+
+      <div id="compareBox" class="card hidden">
+        <h2>Comparison on this puzzle</h2>
+        <table><thead><tr><th>Algorithm</th><th>Result</th><th class="num">Time</th><th class="num">Nodes</th></tr></thead><tbody id="cmpRows"></tbody></table>
+      </div>
+    </aside>
+  </main>
+  <footer class="muted small">Complete algorithms always find the solution (or prove there is none). Simulated annealing is a local search and can fail.</footer>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
